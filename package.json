@@ -1,0 +1,16 @@
+{
+  "name": "cocacola-brasil-conceito",
+  "private": true,
+  "description": "Conceito independente de site da Coca-Cola Brasil, sem vínculo com a The Coca-Cola Company.",
+  "type": "module",
+  "scripts": {
+    "build": "node ferramentas/build.mjs",
+    "serve": "node ferramentas/servidor.mjs 4210"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

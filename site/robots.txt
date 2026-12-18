@@ -1,0 +1,7 @@
+# Coca-Cola Brasil (conceito independente, sem vínculo com a The Coca-Cola Company).
+# As páginas levam "noindex" enquanto o site for um conceito. O rastreio fica liberado para que
+# os buscadores leiam esse noindex (um Disallow esconderia a regra e não tiraria nada do índice).
+User-agent: *
+Allow: /
+
+Sitemap: https://cocacola-brasil.example/sitemap.xml

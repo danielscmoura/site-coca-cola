@@ -1,0 +1,1611 @@
+/* Coca-Cola Brasil: conceito independente, sem vínculo com a The Coca-Cola Company.
+   Direção visual em docs/DIRECAO.md: um dia que vai do vermelho do almoço ao preto e dourado da noite. */
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  --vermelho: #e61d2b;
+  --vermelho-fundo: #b90e13;
+  --vermelho-poente: #7a0a0e;
+  --noite: #1d1a14;
+  --noite-2: #2a251c;
+  --dourado: #cdb26d;
+  --gelo: #f3f4f6;
+  --tinta: #1d1a14;
+  --tinta-suave: #5e574c;
+  --noite-suave: #a89f8f;
+
+  --fonte: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --t-abertura: clamp(3.5rem, 1.6rem + 8.2vw, 9rem);
+  --t-pagina: clamp(3rem, 1.7rem + 5.6vw, 7rem);
+  --t-capitulo: clamp(2.75rem, 1.6rem + 4.9vw, 6rem);
+  --t-secao: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);
+  --t-sub: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --t-lead: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem);
+  --t-texto: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --t-pequeno: 0.9375rem;
+  --t-rotulo: 0.8125rem;
+
+  --margem: clamp(1.25rem, 0.45rem + 3.4vw, 3.5rem);
+  --largura: 90rem;
+  --recuo: max(var(--margem), calc((100% - var(--largura)) / 2 + var(--margem)));
+  --topo: 4.5rem;
+  --raio-cartao: 20px;
+  --secao-y: clamp(4.5rem, 2.5rem + 8vw, 9rem);
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* superfície do momento: o script da home troca com o scroll */
+  --fundo: var(--vermelho);
+}
+
+@media (max-width: 47.99rem) {
+  :root {
+    --topo: 3.75rem;
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--topo) + 1rem);
+  background: var(--noite);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fonte);
+  font-size: var(--t-texto);
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--noite);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco, currentColor);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--dourado);
+  color: var(--noite);
+}
+
+.inteira {
+  white-space: nowrap;
+}
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pular {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.pular:focus {
+  transform: none;
+  outline-color: var(--tinta);
+}
+
+/* ------------------------------------------------------------------ superfícies */
+
+[data-tema] {
+  background: var(--tema-fundo);
+  color: var(--tema-tinta);
+}
+
+[data-tema="vermelho"],
+[data-tema="poente"],
+[data-tema="dia"] {
+  --tema-fundo: var(--vermelho);
+  --tema-tinta: #fff;
+  --suave: #fff;
+  --destaque: #fff;
+  --foco: #fff;
+  --linha: rgb(255 255 255 / 0.34);
+  --pilula-fundo: #fff;
+  --pilula-tinta: var(--vermelho-fundo);
+  --tarja-fundo: #fff;
+  --tarja-tinta: var(--vermelho-fundo);
+}
+
+[data-tema="poente"] {
+  --tema-fundo: var(--vermelho-fundo);
+  --tarja-fundo: var(--noite);
+  --tarja-tinta: #fff;
+}
+
+[data-tema="dia"] {
+  --tema-fundo: var(--fundo);
+}
+
+[data-tema="noite"] {
+  --tema-fundo: var(--noite);
+  --tema-tinta: #fff;
+  --suave: var(--noite-suave);
+  --destaque: var(--dourado);
+  --foco: var(--dourado);
+  --linha: rgb(205 178 109 / 0.34);
+  --pilula-fundo: var(--dourado);
+  --pilula-tinta: var(--noite);
+  --tarja-fundo: var(--dourado);
+  --tarja-tinta: var(--noite);
+}
+
+[data-tema="claro"],
+[data-tema="gelo"] {
+  --tema-fundo: #fff;
+  --tema-tinta: var(--tinta);
+  --suave: var(--tinta-suave);
+  --destaque: var(--vermelho-fundo);
+  --foco: var(--vermelho-fundo);
+  --linha: rgb(29 26 20 / 0.16);
+  --pilula-fundo: var(--vermelho-fundo);
+  --pilula-tinta: #fff;
+  --tarja-fundo: var(--vermelho-fundo);
+  --tarja-tinta: #fff;
+}
+
+[data-tema="gelo"] {
+  --tema-fundo: var(--gelo);
+}
+
+/* ------------------------------------------------------------------ letras */
+
+.titulo-abertura,
+.titulo-pagina,
+.titulo-capitulo,
+.titulo-produto,
+.titulo-secao {
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.titulo-abertura {
+  font-size: var(--t-abertura);
+  font-stretch: 68%;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+}
+
+.titulo-pagina {
+  font-size: var(--t-pagina);
+  font-stretch: 68%;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+}
+
+.titulo-capitulo,
+.titulo-produto {
+  font-size: var(--t-capitulo);
+  font-stretch: 72%;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+.titulo-secao {
+  font-size: var(--t-secao);
+  font-stretch: 72%;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  font-size: var(--t-sub);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 36ch;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.rotulo {
+  color: var(--destaque, currentColor);
+  font-size: var(--t-rotulo);
+  font-weight: 600;
+  font-stretch: 125%;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ peças */
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.625rem 1.5rem;
+  border: 2px solid var(--pilula-fundo);
+  border-radius: 999px;
+  background: var(--pilula-fundo);
+  color: var(--pilula-tinta);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 0.2s var(--curva),
+    color 0.2s var(--curva),
+    transform 0.2s var(--curva);
+}
+
+.pilula:hover {
+  background: transparent;
+  color: var(--pilula-fundo);
+}
+
+.pilula:active {
+  transform: scale(0.97);
+}
+
+.pilula--contorno {
+  background: transparent;
+  color: var(--pilula-fundo);
+}
+
+.pilula--contorno:hover {
+  background: var(--pilula-fundo);
+  color: var(--pilula-tinta);
+}
+
+.tarjas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tarja {
+  padding: 0.3em 0.6em 0.34em;
+  background: var(--tarja-fundo);
+  color: var(--tarja-tinta);
+  font-size: var(--t-pequeno);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.migalhas ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-size: var(--t-pequeno);
+}
+
+.migalhas li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  opacity: 0.6;
+}
+
+.migalhas a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  text-decoration: none;
+}
+
+.migalhas a:hover {
+  text-decoration: underline;
+}
+
+.migalhas [aria-current] {
+  font-weight: 600;
+}
+
+.secao__cabeca {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
+}
+
+.secao__cabeca > p:not(.rotulo) {
+  max-width: 52ch;
+  color: var(--suave);
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.secao__cabeca--pagina {
+  gap: 1.25rem;
+  margin-bottom: 0;
+  padding-top: calc(var(--topo) + clamp(1.5rem, 1rem + 4vw, 5rem));
+}
+
+.secao__acao {
+  margin-top: clamp(2rem, 1rem + 3vw, 3rem);
+}
+
+.fontes {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linha);
+  color: var(--suave);
+  font-size: var(--t-pequeno);
+}
+
+.fontes__titulo {
+  color: var(--tema-tinta);
+  font-size: var(--t-rotulo);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fontes ul {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.fontes a {
+  color: var(--tema-tinta);
+}
+
+/* ------------------------------------------------------------------ cabeçalho */
+
+.topo {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--topo);
+}
+
+.topo__barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+
+.topo__marca {
+  justify-self: start;
+  width: clamp(5.25rem, 4rem + 4vw, 8.25rem);
+  padding-block: 0.5rem;
+  color: var(--logo, currentColor);
+}
+
+.topo__marca svg,
+.rodape__marca svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 615.08 / 192.94;
+  fill: currentColor;
+}
+
+.topo__relogio {
+  grid-column: 2;
+  color: var(--logo, currentColor);
+  font-size: 1.25rem;
+  font-weight: 300;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.topo__nav {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.topo__links {
+  display: flex;
+  gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+}
+
+.topo__links a {
+  display: block;
+  padding-block: 0.75rem;
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topo__links a:hover,
+.topo__links a[aria-current],
+.topo__links a[data-secao] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.topo[data-tema="noite"],
+:root[data-agora="noite"] .topo[data-tema="dia"] {
+  --logo: var(--dourado);
+}
+
+/* no celular o relógio fica no meio do espaço entre a marca e os links */
+@media (max-width: 47.99rem) {
+  .topo__barra {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .topo__relogio {
+    justify-self: center;
+  }
+}
+
+/* sobre o claro, o relógio usa o vermelho escuro: o vermelho da marca fica abaixo de 4,5:1 no gelo */
+.topo[data-tema="claro"] .topo__relogio,
+.topo[data-tema="gelo"] .topo__relogio {
+  color: var(--vermelho-fundo);
+}
+
+.topo[data-tema="claro"],
+.topo[data-tema="gelo"] {
+  --logo: var(--vermelho);
+}
+
+/* ------------------------------------------------------------------ lata (3D ou imagem) */
+
+.lata {
+  position: absolute;
+  inset: var(--topo) 0 0.5rem;
+}
+
+.lata__cartaz,
+.lata3d__tela {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lata__cartaz {
+  object-fit: contain;
+  transition: opacity 0.5s var(--curva);
+}
+
+.lata3d__tela {
+  opacity: 0;
+  transition: opacity 0.6s var(--curva);
+}
+
+.lata3d--pronta .lata3d__tela {
+  opacity: 1;
+}
+
+.lata3d--pronta .lata__cartaz {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------ home: o dia */
+
+.dia {
+  position: relative;
+  isolation: isolate;
+}
+
+.dia__palco {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 50svh;
+  background: var(--fundo);
+  pointer-events: none;
+}
+
+/* no celular o texto passa por baixo da faixa da lata e some num degradê */
+.dia__palco::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 2.5rem;
+  background: linear-gradient(var(--fundo), transparent);
+}
+
+.capitulo {
+  display: grid;
+  align-content: start;
+  min-height: 50svh;
+  padding: 1.75rem var(--margem) 4.5rem;
+}
+
+.capitulo__texto {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  max-width: 44rem;
+}
+
+.capitulo__chamada {
+  max-width: 34ch;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.capitulo__dica {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: clamp(0.5rem, 2vh, 2rem);
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+}
+
+.capitulo__dica::before {
+  content: "";
+  width: 2px;
+  height: 2.75rem;
+  background: linear-gradient(currentColor 50%, transparent 0) 0 0 / 100% 200%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .capitulo__dica::before {
+    animation: dica 1.8s var(--curva) infinite;
+  }
+}
+
+@keyframes dica {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 -100%;
+  }
+}
+
+.capitulo--noite .titulo-capitulo {
+  color: var(--dourado);
+}
+
+/* sem JavaScript, cada capítulo pinta a sua cor de ponta a ponta */
+.dia:not(.dia--viva) .capitulo {
+  border-image: conic-gradient(var(--tema-fundo) 0 0) fill 0 // 0 100vw;
+}
+
+.dia--viva .capitulo {
+  background: none;
+}
+
+@media (min-width: 60rem), (min-width: 40rem) and (orientation: landscape) {
+  .dia {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding-inline: max(0px, calc((100% - var(--largura)) / 2));
+  }
+
+  .dia__palco {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100svh;
+    background: none;
+  }
+
+  .dia__palco::after {
+    display: none;
+  }
+
+  .dia__capitulos {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .capitulo {
+    align-content: center;
+    min-height: 100svh;
+    padding: calc(var(--topo) + 2rem) var(--margem) 3rem;
+  }
+
+  .lata--dia {
+    inset: calc(var(--topo) + 0.5rem) var(--margem) 1rem 0;
+  }
+}
+
+/* ------------------------------------------------------------------ cartões com as fotos */
+
+.tres,
+.vitrine,
+.outras {
+  padding: var(--secao-y) var(--recuo);
+}
+
+.vitrine {
+  padding-top: 0;
+}
+
+.vitrine .secao__cabeca--pagina {
+  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
+}
+
+.cartoes--dois {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 25rem));
+}
+
+.cartao {
+  --suave: var(--tinta-suave);
+  --destaque: var(--vermelho-fundo);
+  --foco: var(--vermelho-fundo);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: var(--raio-cartao);
+  background: #fff;
+  color: var(--tinta);
+}
+
+.cartao--noite {
+  --suave: var(--noite-suave);
+  --destaque: var(--dourado);
+  --foco: var(--dourado);
+  background: #000;
+  color: #fff;
+}
+
+.cartao__foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.cartao__foto img {
+  width: var(--foto-escala, 100%);
+  transition: transform 0.5s var(--curva);
+}
+
+/* a foto da Zero Açúcar é mais fechada: diminui para a lata ficar do tamanho das outras */
+.cartao--zero {
+  --foto-escala: 76%;
+}
+
+.cartao:hover .cartao__foto img {
+  transform: scale(1.04);
+}
+
+.cartao__texto {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem 1.75rem;
+}
+
+.cartao__texto > p:last-child {
+  color: var(--suave);
+}
+
+.cartao__nome {
+  font-size: var(--t-sub);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.1;
+}
+
+.cartao__nome a {
+  text-decoration: none;
+}
+
+.cartao__nome a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cartao__nome a:focus-visible {
+  outline: none;
+}
+
+.cartao:has(.cartao__nome a:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.cartao:hover .cartao__nome a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ------------------------------------------------------------------ faixa da história (home) */
+
+.faixa {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding: var(--secao-y) var(--recuo);
+}
+
+.faixa__ano {
+  font-size: clamp(6.5rem, 2rem + 19vw, 19rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+}
+
+.faixa__texto {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  align-content: end;
+}
+
+.faixa__texto > p:not([class]) {
+  max-width: 40ch;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.faixa__numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: 1rem clamp(1.25rem, 3vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linha);
+}
+
+.faixa__numeros div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+
+.faixa__numeros dd {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 1;
+}
+
+.faixa__numeros dt,
+.faixa__nota {
+  font-size: var(--t-pequeno);
+}
+
+.faixa__nota {
+  margin-top: -0.75rem;
+}
+
+@media (min-width: 60rem) {
+  .faixa {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: end;
+  }
+}
+
+/* ------------------------------------------------------------------ produto */
+
+.produto {
+  display: grid;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding: calc(var(--topo) + 0.5rem) var(--recuo) 3rem;
+}
+
+.produto__texto {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  align-content: center;
+}
+
+.produto__lata {
+  order: -1;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.lata--produto {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 46svh;
+}
+
+.lata--produto .lata3d__tela {
+  pointer-events: auto;
+}
+
+.produto--noite .titulo-produto {
+  color: var(--dourado);
+}
+
+.giro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.giro[hidden] {
+  display: none;
+}
+
+.giro__botao {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--pilula-fundo);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pilula-fundo);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--curva),
+    color 0.2s var(--curva);
+}
+
+.giro__botao:hover {
+  background: var(--pilula-fundo);
+  color: var(--pilula-tinta);
+}
+
+.giro__dica {
+  font-size: var(--t-pequeno);
+  font-weight: 600;
+}
+
+@media (min-width: 60rem) {
+  .produto {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    padding-top: calc(var(--topo) + 1.5rem);
+  }
+
+  .produto__lata {
+    order: 0;
+  }
+
+  .lata--produto {
+    height: min(74svh, 46rem);
+  }
+}
+
+.destaques {
+  padding: 0 var(--recuo) var(--secao-y);
+}
+
+.destaques__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.destaque {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--linha);
+}
+
+.destaque__valor {
+  color: var(--destaque);
+  font-size: clamp(3.25rem, 2.25rem + 4vw, 6rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.destaque__texto {
+  max-width: 30ch;
+  color: var(--suave);
+}
+
+.destaque__texto a {
+  color: var(--tema-tinta);
+}
+
+/* ------------------------------------------------------------------ tabela nutricional */
+
+.ficha {
+  padding: var(--secao-y) var(--recuo);
+}
+
+.ficha__grade {
+  display: grid;
+  gap: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+}
+
+.ficha__cabeca {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.ficha__cabeca p {
+  max-width: 30ch;
+  color: var(--suave);
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.ficha__numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  column-gap: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
+  border-top: 2px solid var(--tinta);
+}
+
+.numero {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.numero dt {
+  color: var(--suave);
+  font-size: var(--t-pequeno);
+}
+
+.numero__valor {
+  font-size: clamp(3rem, 2.25rem + 3vw, 5.25rem);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.numero__unidade {
+  font-size: var(--t-sub);
+  font-weight: 700;
+  font-stretch: 85%;
+}
+
+.ficha__lata {
+  max-width: 56ch;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.ficha__bloco {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 64ch;
+}
+
+/* a advertência copia o desenho da lupa da embalagem: caixa branca com borda preta */
+.ficha__aviso {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+}
+
+.ficha__aviso .subtitulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ficha__aviso .subtitulo::before {
+  content: "";
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  -webkit-mask: url("/img/lupa.svg") center / contain no-repeat;
+  mask: url("/img/lupa.svg") center / contain no-repeat;
+}
+
+@media (min-width: 60rem) {
+  .ficha__grade {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(3rem, 5vw, 6rem);
+  }
+
+  .ficha__cabeca {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: calc(var(--topo) + 2rem);
+  }
+
+  .ficha__grade > :not(.ficha__cabeca) {
+    grid-column: 2;
+  }
+}
+
+/* ------------------------------------------------------------------ comparação */
+
+.comparar {
+  padding: var(--secao-y) var(--recuo);
+}
+
+.tabela-rolagem {
+  margin-inline: calc(var(--recuo) * -1);
+  padding-inline: var(--recuo);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.tabela {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+  padding: 1.125rem 1.25rem 1.125rem 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela thead th,
+.tabela thead td {
+  border-bottom: 2px solid var(--tinta);
+  vertical-align: bottom;
+}
+
+.tabela thead th {
+  font-size: var(--t-sub);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.1;
+}
+
+.tabela tbody th {
+  width: 22%;
+  font-weight: 600;
+}
+
+.tabela tbody th span {
+  display: block;
+  color: var(--suave);
+  font-size: var(--t-pequeno);
+  font-weight: 400;
+}
+
+.tabela__numeros td {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* faixinhas com as cores de cada lata no topo das colunas */
+.tabela__marca {
+  display: block;
+  width: 3rem;
+  height: 0.75rem;
+  margin-bottom: 0.875rem;
+  background: var(--vermelho);
+}
+
+.tabela__marca--zero {
+  background: linear-gradient(var(--vermelho) 0 50%, #0d0c0a 0);
+}
+
+.tabela__marca--noite {
+  background: linear-gradient(#000 0 50%, var(--dourado) 0);
+}
+
+.comparar .fontes {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* ------------------------------------------------------------------ história */
+
+.historia-topo {
+  padding: 0 var(--recuo) clamp(3.5rem, 2rem + 5vw, 7rem);
+}
+
+.historia-topo .lead {
+  max-width: 44ch;
+}
+
+.linha,
+.numeros {
+  padding: var(--secao-y) var(--recuo);
+}
+
+.marcos {
+  border-top: 2px solid var(--tinta);
+}
+
+.marco {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding-block: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  border-bottom: 1px solid var(--linha);
+}
+
+.marco__ano {
+  color: var(--vermelho-fundo);
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 7rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+.marco__texto {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 62ch;
+}
+
+.marco__fonte {
+  color: var(--suave);
+  font-size: var(--t-pequeno);
+}
+
+@media (min-width: 48rem) {
+  .marco {
+    grid-template-columns: minmax(10rem, 3fr) minmax(0, 7fr);
+  }
+}
+
+.natal {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-top: var(--secao-y);
+  padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  border-radius: var(--raio-cartao);
+}
+
+.natal > p:not([class]) {
+  max-width: 52ch;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.numeros__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  column-gap: 1.5rem;
+  border-top: 1px solid var(--linha);
+}
+
+.numeros .numero__unidade {
+  color: var(--dourado);
+}
+
+.numeros .numero__valor {
+  color: var(--dourado);
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  font-stretch: 62%;
+}
+
+.numeros .numero dt {
+  font-size: var(--t-texto);
+}
+
+.numeros__fonte {
+  margin-top: 2rem;
+  color: var(--suave);
+  font-size: var(--t-pequeno);
+}
+
+/* ------------------------------------------------------------------ 404 */
+
+.vazio {
+  display: grid;
+  align-items: center;
+  gap: 1rem 3rem;
+  min-height: 100svh;
+  padding: calc(var(--topo) + 1.5rem) var(--recuo) 4rem;
+}
+
+.vazio__lata {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* lata deitada, com a marca lendo da esquerda para a direita */
+.vazio__lata img {
+  width: min(62%, 15rem);
+  transform: rotate(90deg);
+}
+
+.vazio__texto {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+@media (min-width: 48rem) {
+  .vazio {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .vazio__lata img {
+    width: min(70%, 22rem);
+  }
+}
+
+/* ------------------------------------------------------------------ rodapé */
+
+.rodape {
+  padding: var(--secao-y) var(--recuo) 2.5rem;
+  border-top: 1px solid var(--linha);
+}
+
+.rodape__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 2.5rem 2rem;
+}
+
+.rodape__marca {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.rodape__marca a {
+  width: clamp(9rem, 7rem + 6vw, 13rem);
+  color: var(--dourado);
+}
+
+.rodape__marca p {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-stretch: 85%;
+}
+
+.rodape__titulo {
+  margin-bottom: 0.75rem;
+  color: var(--dourado);
+  font-size: var(--t-rotulo);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rodape__bloco a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  text-decoration: none;
+}
+
+.rodape__bloco a:hover {
+  text-decoration: underline;
+}
+
+.rodape__aviso {
+  max-width: 80ch;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linha);
+  color: var(--suave);
+  font-size: var(--t-pequeno);
+}
+
+@media (min-width: 60rem) {
+  .rodape__grade {
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------------ abertura da home */
+
+/* A capa só existe com a classe "abrindo", posta pelo abrir.js antes da primeira pintura.
+   O logo se escreve devagar sobre o vermelho, com uma luz quente no meio, e depois desliza até o
+   lugar dele no topo enquanto o vermelho some.
+   Linha do tempo, em ms desde a primeira pintura:
+     0–900       a luz quente acende no meio do vermelho
+     100–1690    o contorno das letras se desenha, da esquerda para a direita
+     750–1750    a tinta enche as letras na mesma direção; o contorno se apaga (1600–1950)
+     1700–2400   o logo pronto brilha de leve
+     2100–2800   o logo desliza até o topo (o alvo vem do abrir.js) e o vermelho some (2200–2800)
+     2300–3250   a lata da home chega ao lugar
+   O CSS esconde a capa sozinho aos 3,4 s, caso o script pare no meio. */
+.abrir {
+  display: none;
+}
+
+:root.abrindo .abrir {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  animation: abrir-garantia 1ms 3.4s forwards;
+}
+
+.abrir__fundo {
+  position: absolute;
+  inset: 0;
+  background: var(--vermelho);
+  animation: abrir-some 600ms cubic-bezier(0.4, 0, 0.2, 1) 2200ms forwards;
+}
+
+/* luz de abajur: o meio mais quente e as bordas mais fundas */
+.abrir__luz {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 42% at 50% 50%, rgb(255 138 96 / 0.3), rgb(255 138 96 / 0) 72%),
+    radial-gradient(ellipse 125% 105% at 50% 50%, rgb(80 0 8 / 0) 52%, rgb(80 0 8 / 0.38));
+  animation: abrir-luz 900ms ease-out both;
+}
+
+.abrir__marca {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 34rem);
+  translate: -50% -50%;
+  animation: abrir-ir 700ms cubic-bezier(0.65, 0, 0.25, 1) 2100ms both;
+}
+
+.abrir__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 615.08 / 192.94;
+  overflow: visible;
+  animation:
+    abrir-respira 2300ms cubic-bezier(0.2, 0.6, 0.3, 1) both,
+    abrir-brilho 700ms ease-in-out 1700ms both;
+}
+
+.abrir__cheio {
+  fill: #fff;
+}
+
+/* a borda macia da tinta atravessa o logo da esquerda para a direita */
+.abrir__tinta {
+  animation: abrir-tinta 1000ms cubic-bezier(0.45, 0, 0.4, 1) 750ms both;
+}
+
+.abrir__tracos {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  animation: abrir-some 350ms ease-out 1600ms forwards;
+}
+
+/* cada contorno começa na sua ponta esquerda (ver tracosDoLogo no base.mjs) e cresce pelas duas
+   bordas ao mesmo tempo: o traço de 0 a t e o de 1 - t a 1, até se encontrarem no meio */
+.abrir__traco {
+  stroke-dasharray: 0 1 0 0;
+  animation: abrir-traco 950ms cubic-bezier(0.45, 0.05, 0.35, 1) var(--quando, 100ms) both;
+}
+
+.abrir__traco--1 { --quando: 180ms; }
+.abrir__traco--2 { --quando: 260ms; }
+.abrir__traco--3 { --quando: 340ms; }
+.abrir__traco--4 { --quando: 420ms; }
+.abrir__traco--5 { --quando: 500ms; }
+.abrir__traco--6 { --quando: 580ms; }
+.abrir__traco--7 { --quando: 660ms; }
+.abrir__traco--8 { --quando: 740ms; }
+.abrir__traco--9 { --quando: 820ms; }
+
+@media (max-width: 40em) {
+  .abrir__tracos {
+    stroke-width: 2.6;
+  }
+}
+
+/* o logo do topo fica escondido até o logo da capa pousar em cima dele: o abrir.js tira a classe
+   "abrindo" no mesmo instante em que remove a capa, e os dois trocam de lugar sem emenda. Se o
+   script parar no meio, ele volta sozinho aos 3,4 s, junto com a garantia da capa. */
+:root.abrindo:not(.abrir--pular) .topo__marca svg {
+  animation: abrir-aguarda 3.4s step-end both;
+}
+
+/* a lata da home chega enquanto o vermelho some */
+:root.abrindo .lata--dia {
+  animation: abrir-lata 950ms cubic-bezier(0.2, 0.8, 0.25, 1.1) 2300ms both;
+}
+
+/* pular (toque, tecla ou rolagem): some tudo de uma vez */
+:root.abrir--pular .abrir {
+  pointer-events: none;
+  animation: abrir-some 240ms ease-out forwards;
+}
+
+:root.abrir--pular .lata--dia {
+  animation: none;
+}
+
+@keyframes abrir-garantia {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes abrir-aguarda {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes abrir-some {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes abrir-luz {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes abrir-traco {
+  to {
+    stroke-dasharray: 0.5 0 0.5 0;
+  }
+}
+
+@keyframes abrir-tinta {
+  to {
+    transform: translateX(820px);
+  }
+}
+
+@keyframes abrir-respira {
+  from {
+    scale: 0.96;
+  }
+}
+
+@keyframes abrir-brilho {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgb(255 236 214 / 0));
+  }
+  45% {
+    filter: drop-shadow(0 0 1rem rgb(255 236 214 / 0.55));
+  }
+}
+
+/* --ir-x, --ir-y e --ir-escala levam o logo até o do topo; o abrir.js mede pouco antes */
+@keyframes abrir-ir {
+  to {
+    transform: translate(var(--ir-x, 0px), var(--ir-y, 0px)) scale(var(--ir-escala, 1));
+  }
+}
+
+@keyframes abrir-lata {
+  from {
+    opacity: 0;
+    transform: translateY(14%) rotate(-7deg) scale(0.88);
+  }
+}
+
+@media print {
+  .abrir {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+  .abrir {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .cartao:hover .cartao__foto img {
+    transform: none;
+  }
+}

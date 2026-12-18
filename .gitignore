@@ -1,0 +1,17 @@
+# dependências e saídas que o build refaz
+node_modules/
+fonte/laboratorio/dist/
+
+# configuração local do editor e do Claude
+.claude/
+.vscode/
+.idea/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# variáveis de ambiente, caso apareçam
+.env
+.env.*

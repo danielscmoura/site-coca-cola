@@ -1,0 +1,19 @@
+# Coca-Cola Brasil (conceito independente)
+
+> Conceito de site, sem vínculo com a The Coca-Cola Company, que apresenta as três Coca-Colas em lata de 350 ml vendidas no Brasil (Original, Zero Açúcar e Zero Cafeína Zero Açúcar) e a história da marca no país. Os números vêm das páginas oficiais da marca, da ANVISA e da imprensa, com a fonte em cada página (acesso em 16/12/2026).
+
+As tabelas nutricionais oficiais usam a porção de 200 ml. Para informações oficiais, use https://www.coca-cola.com/br/pt.
+
+## Páginas
+
+- [Início](https://cocacola-brasil.example/): as três latas apresentadas como um dia, do almoço à noite.
+- [Produtos e comparação](https://cocacola-brasil.example/produtos/): as três lado a lado, com calorias, açúcares, sódio, cafeína e adoçantes.
+- [Coca-Cola Original](https://cocacola-brasil.example/produtos/coca-cola-original/): Coca-Cola Original em lata de 350 ml: ingredientes, tabela nutricional oficial (85 kcal e 21 g de açúcares por 200 ml), cafeína e a lupa da ANVISA.
+- [Coca-Cola Zero Açúcar](https://cocacola-brasil.example/produtos/coca-cola-zero-acucar/): Coca-Cola Zero Açúcar em lata de 350 ml: 0 kcal e 0 g de açúcares, a história da Coca-Cola Zero no Brasil desde 2007 e a tabela nutricional oficial.
+- [Coca-Cola Zero Cafeína Zero Açúcar](https://cocacola-brasil.example/produtos/coca-cola-zero-cafeina-zero-acucar/): Coca-Cola Zero Cafeína Zero Açúcar, a lata preta e dourada lançada no Brasil em 2026 para as ocasiões noturnas: ingredientes, adoçantes e tabela oficial.
+- [História](https://cocacola-brasil.example/historia/): marcos da Coca-Cola no Brasil de 1942 a 2026, com fontes.
+
+## Fontes oficiais
+
+- [Coca-Cola Brasil](https://www.coca-cola.com/br/pt): site oficial da marca no Brasil.
+- [Produtos Coca-Cola](https://www.coca-cola.com/br/pt/brands/coca-cola/produtos): tabelas nutricionais e ingredientes oficiais.
